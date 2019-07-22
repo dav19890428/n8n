@@ -36,11 +36,11 @@ export class ExecutionEntity implements IExecutionFlattedDb {
 	@Column()
 	retrySuccessId: string;
 
-	@Column()
-	startedAt: number;
+	@Column('Date')
+	startedAt: Date;
 
-	@Column()
-	stoppedAt: number;
+	@Column('Date')
+	stoppedAt: Date;
 
 	@Column('json')
 	workflowData: IWorkflowDb;

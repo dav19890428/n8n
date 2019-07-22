@@ -33,9 +33,9 @@ export class CredentialsEntity implements ICredentialsDb {
 	@Column('json')
 	nodesAccess: ICredentialNodeAccess[];
 
-	@Column()
-	createdAt: number;
+	@Column('Date')
+	createdAt: Date;
 
-	@Column()
-	updatedAt: number;
+	@Column('Date')
+	updatedAt: Date;
 }

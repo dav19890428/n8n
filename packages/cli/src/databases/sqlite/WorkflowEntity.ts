@@ -36,10 +36,10 @@ export class WorkflowEntity implements IWorkflowDb {
 	connections: IConnections;
 
 	@Column()
-	createdAt: number;
+	createdAt: Date;
 
 	@Column()
-	updatedAt: number;
+	updatedAt: Date;
 
 	@Column({
 		type: 'simple-json',
