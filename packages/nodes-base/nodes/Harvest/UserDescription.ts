@@ -29,7 +29,7 @@ export const userOperations = [
 				description: 'Get data of all users',
 			},
 		],
-		default: 'create',
+		default: 'me',
 		description: 'The operation to perform.',
 	},
 
@@ -127,7 +127,7 @@ export const userFields = [
 /*                                user:get                            */
 /* -------------------------------------------------------------------------- */
 {
-	displayName: 'Client Id',
+	displayName: 'User Id',
 	name: 'id',
 	type: 'string',
 	default: '',
