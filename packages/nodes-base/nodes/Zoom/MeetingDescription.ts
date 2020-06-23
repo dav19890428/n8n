@@ -51,7 +51,7 @@ export const meetingFields = [
 	/*                                 meeting:create                                */
 	/* -------------------------------------------------------------------------- */
 	{
-		displayName: 'Id',
+		displayName: 'User Id',
 		name: 'userId',
 		type: 'string',
 		default: '',
@@ -60,15 +60,13 @@ export const meetingFields = [
 			show: {
 				operation: [
 					'create',
-
-
 				],
 				resource: [
 					'meeting',
 				],
 			},
 		},
-		description: 'User ID.',
+		description: 'User ID or email address of user.',
 	},
 	{
 		displayName: 'Additional settings',
@@ -239,15 +237,13 @@ export const meetingFields = [
 						name: 'Disabled',
 						value: 'none',
 					},
-
-
 				],
 				default: 'none',
 				description: 'Auto recording.',
 			},
 			{
 				displayName: 'Audio',
-				name: 'auto_recording',
+				name: 'audio',
 				type: 'options',
 				options: [
 					{
@@ -262,7 +258,6 @@ export const meetingFields = [
 						name: 'VOIP',
 						value: 'voip',
 					},
-
 
 				],
 				default: 'both',
@@ -285,13 +280,10 @@ export const meetingFields = [
 						name: 'Attendees register once and can choose one or more occurences to attend',
 						value: 3,
 					},
-
-
 				],
 				default: 1,
 				description: 'Registration type. Used for recurring meetings with fixed time only',
 			},
-
 
 		],
 	},
@@ -299,8 +291,8 @@ export const meetingFields = [
 	/*                                 meeting:get                                */
 	/* -------------------------------------------------------------------------- */
 	{
-		displayName: 'Id',
-		name: 'userId',
+		displayName: 'Meeting Id',
+		name: 'meetingId',
 		type: 'string',
 		default: '',
 		required: true,
@@ -314,13 +306,47 @@ export const meetingFields = [
 				],
 			},
 		},
-		description: 'User ID.',
+		description: 'Meeting ID.',
+	},
+	{
+		displayName: 'Additional settings',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				operation: [
+					'get',
+
+				],
+				resource: [
+					'meeting',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Occurence Id',
+				name: 'occurenceId',
+				type: 'string',
+				default: '',
+				description: 'To view meeting details of a particular occurence of the recurring meeting.',
+			},
+			{
+				displayName: 'Show Previous Occurences',
+				name: 'showPreviousOccurences',
+				type: 'boolean',
+				default: '',
+				description: 'To view meeting details of all previous occurences of the recurring meeting.',
+			},
+		],
 	},
 	/* -------------------------------------------------------------------------- */
 	/*                                 meeting:getAll                               */
 	/* -------------------------------------------------------------------------- */
 	{
-		displayName: 'Id',
+		displayName: 'User Id',
 		name: 'userId',
 		type: 'string',
 		default: '',
@@ -335,7 +361,7 @@ export const meetingFields = [
 				],
 			},
 		},
-		description: 'User ID.',
+		description: 'User ID or email-id.',
 	},
 	{
 		displayName: 'Return All',
@@ -393,7 +419,7 @@ export const meetingFields = [
 				resource: [
 					'meeting',
 				],
-			}
+			},
 		},
 		options: [
 			{
@@ -413,8 +439,6 @@ export const meetingFields = [
 						name: 'Upcoming',
 						value: 'upcoming',
 					},
-
-
 				],
 				default: 'live',
 				description: `Meeting type.`,
@@ -471,11 +495,8 @@ export const meetingFields = [
 				name: 'scheduleForReminder',
 				type: 'boolean',
 				default: false,
-				description: 'Schedule a reminder via email',
+				description: 'Notify hosts and alternative hosts about meeting cancellation via email',
 			},
-
-
-
 		],
 
 	},
@@ -492,8 +513,6 @@ export const meetingFields = [
 			show: {
 				operation: [
 					'update',
-
-
 				],
 				resource: [
 					'meeting',
@@ -501,26 +520,6 @@ export const meetingFields = [
 			},
 		},
 		description: 'Meeting ID.',
-	},
-	{
-		displayName: 'Occurence Id',
-		name: 'occurenceId',
-		type: 'string',
-		default: '',
-		required: true,
-		displayOptions: {
-			show: {
-				operation: [
-					'update',
-
-
-				],
-				resource: [
-					'meeting',
-				],
-			},
-		},
-		description: 'Occurence ID.',
 	},
 	{
 		displayName: 'Additional settings',
@@ -531,15 +530,21 @@ export const meetingFields = [
 		displayOptions: {
 			show: {
 				operation: [
-
 					'update',
 				],
 				resource: [
 					'meeting',
 				],
-			}
+			},
 		},
 		options: [
+			{
+				displayName: 'Occurence Id',
+				name: 'occurenceId',
+				type: 'string',
+				default: '',
+				description: 'Occurence ID.',
+			},
 			{
 				displayName: 'Meeting topic',
 				name: 'topic',
@@ -691,8 +696,6 @@ export const meetingFields = [
 						name: 'Disabled',
 						value: 'none',
 					},
-
-
 				],
 				default: 'none',
 				description: 'Auto recording.',
@@ -714,8 +717,6 @@ export const meetingFields = [
 						name: 'VOIP',
 						value: 'voip',
 					},
-
-
 				],
 				default: 'both',
 				description: 'Determine how participants can join audio portion of the meeting.',
@@ -737,14 +738,10 @@ export const meetingFields = [
 						name: 'Attendees register once and can choose one or more occurences to attend',
 						value: 3,
 					},
-
-
 				],
 				default: 1,
 				description: 'Registration type. Used for recurring meetings with fixed time only',
 			},
-
-
 		],
 	},
 
