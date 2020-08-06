@@ -1,5 +1,5 @@
 import {
-	INodeProperties
+	INodeProperties,
 } from 'n8n-workflow';
 
 export const sequenceOperations = [
@@ -23,7 +23,7 @@ export const sequenceOperations = [
 			{
 				name: 'Get All',
 				value: 'getAll',
-				description: 'Returns a list of sequences for the account.',
+				description: 'Get all sequences.',
 			},
 			{
 				name: 'Get Subscriptions',
@@ -38,7 +38,7 @@ export const sequenceOperations = [
 
 export const sequenceFields = [
 	{
-		displayName: 'Email Address',
+		displayName: 'Email',
 		name: 'email',
 		type: 'string',
 		required: true,
@@ -58,7 +58,10 @@ export const sequenceFields = [
 	{
 		displayName: 'Sequence ID',
 		name: 'id',
-		type: 'string',
+		type: 'options',
+		typeOptions: {
+			loadOptionsMethod: 'getSequences',
+		},
 		required: true,
 		displayOptions: {
 			show: {
@@ -73,6 +76,49 @@ export const sequenceFields = [
 		},
 		default: '',
 		description: 'Sequence ID.',
+	},
+	{
+		displayName: 'Return All',
+		name: 'returnAll',
+		type: 'boolean',
+		displayOptions: {
+			show: {
+				operation: [
+					'getAll',
+					'getSubscriptions',
+				],
+				resource: [
+					'sequence',
+				],
+			},
+		},
+		default: false,
+		description: 'If all results should be returned or only up to a given limit.',
+	},
+	{
+		displayName: 'Limit',
+		name: 'limit',
+		type: 'number',
+		displayOptions: {
+			show: {
+				operation: [
+					'getAll',
+					'getSubscriptions',
+				],
+				resource: [
+					'sequence',
+				],
+				returnAll: [
+					false,
+				],
+			},
+		},
+		typeOptions: {
+			minValue: 1,
+			maxValue: 500,
+		},
+		default: 100,
+		description: 'How many results to return.',
 	},
 	{
 		displayName: 'Additional Fields',
@@ -92,15 +138,8 @@ export const sequenceFields = [
 		},
 		options: [
 			{
-				displayName: 'First Name',
-				name: 'firstName',
-				type: 'string',
-				default: '',
-				description: `The subscriber's first name.`,
-			},
-			{
 				displayName: 'Custom Fields',
-				name: 'fields',
+				name: 'fieldsUi',
 				placeholder: 'Add Custom Field',
 				description: 'Object of key/value pairs for custom fields (the custom field must exist before you can use it here).',
 				type: 'fixedCollection',
@@ -110,7 +149,7 @@ export const sequenceFields = [
 				default: {},
 				options: [
 					{
-						name: 'field',
+						name: 'fieldsValues',
 						displayName: 'Custom Field',
 						values: [
 							{
@@ -132,6 +171,23 @@ export const sequenceFields = [
 						],
 					},
 				],
+			},
+			{
+				displayName: 'First Name',
+				name: 'firstName',
+				type: 'string',
+				default: '',
+				description: `The subscriber's first name.`,
+			},
+			{
+				displayName: 'Tag IDs',
+				name: 'tags',
+				type: 'multiOptions',
+				typeOptions: {
+					loadOptionsMethod: 'getTags',
+				},
+				default: [],
+				description: 'Tags',
 			},
 		],
 	},
