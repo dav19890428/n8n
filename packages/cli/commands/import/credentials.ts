@@ -23,6 +23,7 @@ export class ImportCredentialsCommand extends Command {
 	static flags = {
 		help: flags.help({ char: 'h' }),
 		input: flags.string({
+			char: 'i',
 			description: 'Input file name or directory if --separate is used',
 		}),
 		separate: flags.boolean({
